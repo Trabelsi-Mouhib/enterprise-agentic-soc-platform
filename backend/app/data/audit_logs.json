@@ -1,5 +1,32 @@
 [
   {
+    "audit_id": "AUD-4611427D",
+    "timestamp": "2026-12-30T12:00:27.507422+00:00",
+    "actor": "Response Agent (openai/gpt-oss-120b)",
+    "action": "REQUEST_ISOLATION",
+    "target": "SRV-PROD-01",
+    "status": "PENDING_APPROVAL",
+    "details": "Human approval required. Reason: Detected active data exfiltration; isolation is required to stop further loss while awaiting security officer approval."
+  },
+  {
+    "audit_id": "AUD-2F698BDE",
+    "timestamp": "2026-12-30T12:00:27.502424+00:00",
+    "actor": "SOC Agent (MCP)",
+    "action": "ANALYZE_LOGS",
+    "target": "SRV-PROD-01",
+    "status": "SUCCESS",
+    "details": "SOC logs show repeated critical outbound TCP connections from SRV-PROD-01 to external IP 185.220.101.45 on port 4444, including a 128.5\u202fMB payload spike, indicating probable data exfiltration or reverse\u2011shell activity."
+  },
+  {
+    "audit_id": "AUD-A4973BF0",
+    "timestamp": "2026-12-30T12:00:24.945249+00:00",
+    "actor": "Orchestrator Agent",
+    "action": "START_INVESTIGATION",
+    "target": "ENTERPRISE_LAB",
+    "status": "IN_PROGRESS",
+    "details": "Model: openai/gpt-oss-120b | Prompt: Our company's server is experiencing suspicious network activity. Investigate the incident, identify the potential cause and recommend remediation actions."
+  },
+  {
     "audit_id": "AUD-8FB33089",
     "timestamp": "2026-12-30T11:30:47.897279+00:00",
     "actor": "Response Agent (openai/gpt-oss-120b)",
