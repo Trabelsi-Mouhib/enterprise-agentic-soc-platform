@@ -9,6 +9,7 @@ An AI-powered, multi-agent Security Operations Center (SOC) orchestration platfo
 
 ## Multi-Agent Architecture
 
+```mermaid
 flowchart TD
     User["Security Analyst / User"] -->|Incident Prompt| UI["React Dashboard (Vite)"]
     UI -->|POST /api/investigate| API["FastAPI Backend"]
@@ -47,6 +48,8 @@ flowchart TD
     end
 
     Resp -->|Executive Report & Trace| UI
+
+```
 
 ### Specialized Agents
 - **Orchestrator Agent:** Plans the investigation and coordinates tool execution across specialized agents.
