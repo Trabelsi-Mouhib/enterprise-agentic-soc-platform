@@ -9,20 +9,26 @@ An AI-powered, multi-agent Security Operations Center (SOC) orchestration platfo
 
 ## Multi-Agent Architecture
 
-```mermaid
 flowchart TD
     User["Security Analyst / User"] -->|Incident Prompt| UI["React Dashboard (Vite)"]
     UI -->|POST /api/investigate| API["FastAPI Backend"]
 
     subgraph Orchestration["Multi-Agent Orchestrator (Groq LLM - openai/gpt-oss-120b)"]
-        API --> Orch["Orchestrator Agent<br/>(Planner & Coordinator)"]
-        Orch --> SOC["SOC Agent<br/>(Log & Anomaly Analysis)"]
-        Orch --> Net["Network Agent<br/>(Firewall & Traffic Inspection)"]
-        Orch --> Know["Knowledge Agent<br/>(Internal Policy / RAG)"]
-        SOC --> Resp["Response Agent<br/>(Remediation & Governance)"]
+        Orch["Orchestrator Agent<br/>(Planner & Coordinator)"]
+        SOC["SOC Agent<br/>(Log & Anomaly Analysis)"]
+        Net["Network Agent<br/>(Firewall & Traffic Inspection)"]
+        Know["Knowledge Agent<br/>(Internal Policy / RAG)"]
+        Resp["Response Agent<br/>(Remediation & Governance)"]
+
+        Orch --> SOC
+        Orch --> Net
+        Orch --> Know
+        SOC --> Resp
         Net --> Resp
         Know --> Resp
     end
+
+    API --> Orch
 
     subgraph Tools["MCP Tool Layer"]
         SOC -->|get_servers_inventory & get_server_logs| MCP1["Telemetry Tools"]
@@ -41,8 +47,6 @@ flowchart TD
     end
 
     Resp -->|Executive Report & Trace| UI
-
-```
 
 ### Specialized Agents
 - **Orchestrator Agent:** Plans the investigation and coordinates tool execution across specialized agents.
