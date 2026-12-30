@@ -7,6 +7,43 @@ An AI-powered, multi-agent Security Operations Center (SOC) orchestration platfo
 
 `React Dashboard` → `FastAPI Backend` → `Groq Multi-Agent Orchestrator` → `MCP Tools (Inventory / Logs / Firewall / Isolation)` → `Human-in-the-Loop Governance & Immutable Audit Log`
 
+## Multi-Agent Architecture
+
+```mermaid
+flowchart TD
+    User["Security Analyst / User"] -->|Incident Prompt| UI["React Dashboard (Vite)"]
+    UI -->|POST /api/investigate| API["FastAPI Backend"]
+
+    subgraph Orchestration["Multi-Agent Orchestrator (Groq LLM - openai/gpt-oss-120b)"]
+        API --> Orch["Orchestrator Agent<br/>(Planner & Coordinator)"]
+        Orch --> SOC["SOC Agent<br/>(Log & Anomaly Analysis)"]
+        Orch --> Net["Network Agent<br/>(Firewall & Traffic Inspection)"]
+        Orch --> Know["Knowledge Agent<br/>(Internal Policy / RAG)"]
+        SOC --> Resp["Response Agent<br/>(Remediation & Governance)"]
+        Net --> Resp
+        Know --> Resp
+    end
+
+    subgraph Tools["MCP Tool Layer"]
+        SOC -->|get_servers_inventory & get_server_logs| MCP1["Telemetry Tools"]
+        Net -->|check_firewall_rules| MCP2["Firewall Tools"]
+        Resp -->|request_server_isolation| MCP3["Action Tools"]
+    end
+
+    subgraph Governance["Human-in-the-Loop & Audit"]
+        Resp -->|Creates Ticket| HITL["PENDING_APPROVAL Queue"]
+        HITL -->|Approve / Reject| Officer["Security Officer"]
+        Officer -->|Executes Isolation| Server["SRV-PROD-01 / SRV-WEB-02"]
+        Orch -.-> Audit[("Immutable Audit Log")]
+        SOC -.-> Audit
+        Resp -.-> Audit
+        Officer -.-> Audit
+    end
+
+    Resp -->|Executive Report & Trace| UI
+
+```
+
 ### Specialized Agents
 - **Orchestrator Agent:** Plans the investigation and coordinates tool execution across specialized agents.
 - **SOC Agent:** Analyzes server inventory and security logs to detect anomalies (e.g., outbound data exfiltration spikes).
