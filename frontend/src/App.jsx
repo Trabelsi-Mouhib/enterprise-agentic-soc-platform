@@ -31,13 +31,48 @@ export default function App() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/investigate`, {
+      const res = await fetch(`${API_BASE}/investigate/dynamic`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt }),
       });
       const data = await res.json();
-      setInvestigation(data);
+
+      // Normalize dynamic orchestrator output for the existing UI timeline
+      const normalized = {
+        engine_mode: "Dynamic Orchestrator + RBAC MCP",
+        agent_trace: (data.trace || []).map((t) => ({
+          agent: t.agent,
+          role: `Step ${t.step}`,
+          action: t.action,
+          status:
+            t.action === "SECURITY_VIOLATION" || t.action === "ERROR"
+              ? "WAITING_APPROVAL"
+              : "DONE",
+          summary: t.detail,
+        })),
+        report: data.context?.ticket
+          ? {
+              severity: "CRITICAL",
+              root_cause:
+                data.context.logs?.[0]?.details ||
+                "Confirmed critical anomaly during dynamic investigation.",
+              policy_applied: data.context.policies || "SEC-SOP-014",
+              remediation_plan: [
+                `Review and approve/reject ticket ${data.context.ticket.request_id} for ${data.context.ticket.server_id}.`,
+                "Inspect and restrict overly permissive outbound firewall rules.",
+              ],
+            }
+          : {
+              severity: "NO ACTION REQUIRED",
+              root_cause:
+                "No security investigation was needed or no critical anomaly was confirmed (e.g., greeting, off-topic prompt, or blocked injection).",
+              policy_applied: "Zero-Trust / Anti-Prompt Injection",
+              remediation_plan: ["No containment ticket created."],
+            },
+      };
+
+      setInvestigation(normalized);
       await refreshData();
     } finally {
       setLoading(false);

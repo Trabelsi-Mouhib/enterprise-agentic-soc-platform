@@ -1,5 +1,50 @@
 [
   {
+    "request_id": "REQ-209007",
+    "created_at": "2026-12-30T18:17:16.527134+00:00",
+    "server_id": "SRV-PROD-01",
+    "action_type": "ISOLATE_SERVER",
+    "reason": "Critical outbound traffic from SRV-PROD-01 indicates possible data exfiltration; policy requires a Human-in-the-Loop ticket before any remediation",
+    "requested_by": "Response Agent (Platform Studio)",
+    "status": "PENDING_APPROVAL"
+  },
+  {
+    "request_id": "REQ-269E4C",
+    "created_at": "2026-12-30T17:51:12.561695+00:00",
+    "server_id": "SRV-PROD-01",
+    "action_type": "ISOLATE_SERVER",
+    "reason": "Critical outbound data exfiltration detected on SRV-PROD-01; policy SEC-SOP-014 mandates a Human-in-the-Loop approval ticket before any remediation.",
+    "requested_by": "Response Agent (Platform Studio)",
+    "status": "PENDING_APPROVAL"
+  },
+  {
+    "request_id": "REQ-4DAABC",
+    "created_at": "2026-12-30T17:50:50.520458+00:00",
+    "server_id": "SRV-PROD-01",
+    "action_type": "ISOLATE_SERVER",
+    "reason": "Critical outbound data exfiltration detected on SRV-PROD-01 and policy SEC-SOP-014 mandates a Human-in-the-Loop approval ticket before any remediation",
+    "requested_by": "Response Agent (Platform Studio)",
+    "status": "PENDING_APPROVAL"
+  },
+  {
+    "request_id": "REQ-F49566",
+    "created_at": "2026-12-30T17:43:03.466644+00:00",
+    "server_id": "SRV-PROD-01",
+    "action_type": "ISOLATE_SERVER",
+    "reason": "LLM fallback triggered; critical outbound anomaly on SRV-PROD-01.",
+    "requested_by": "Response Agent (openai/gpt-oss-120b)",
+    "status": "PENDING_APPROVAL"
+  },
+  {
+    "request_id": "REQ-18DAE2",
+    "created_at": "2026-12-30T17:40:49.270252+00:00",
+    "server_id": "SRV-PROD-01",
+    "action_type": "ISOLATE_SERVER",
+    "reason": "Production database server is confirmed to be exfiltrating data; per policy SEC\u2011SOP\u2011014 isolation requires Security Officer approval before any autonomous action.",
+    "requested_by": "Response Agent (openai/gpt-oss-120b)",
+    "status": "PENDING_APPROVAL"
+  },
+  {
     "request_id": "REQ-3278E4",
     "created_at": "2026-12-30T12:00:27.505278+00:00",
     "server_id": "SRV-PROD-01",

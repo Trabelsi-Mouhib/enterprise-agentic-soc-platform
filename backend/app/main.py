@@ -6,6 +6,7 @@ from app.services import soc_service
 from app.mcp.server import mcp_server
 
 from app.services import orchestrator
+from app.dynamic_orchestrator import run_dynamic_investigation
 
 app = FastAPI(
     title="Enterprise Agentic SOC Platform API",
@@ -75,6 +76,36 @@ def investigate_incident(payload: InvestigationPayload):
     """Lance l'investigation multi-agents complète (Orchestrator -> SOC -> Network -> Knowledge -> Response)."""
     return orchestrator.run_multi_agent_investigation(payload.prompt)
 
+
+@app.post("/api/investigate/dynamic")
+def investigate_incident_dynamic(payload: InvestigationPayload):
+    """Lance une investigation dynamique autonome (boucle décisionnelle + RBAC MCP + anti-prompt injection)."""
+    mcp_tools = {
+        "get_servers_inventory": soc_service.get_servers_status,
+        "get_server_logs": soc_service.get_server_logs,
+        "check_firewall_rules": soc_service.check_firewall_rules,
+        "search_security_policies": lambda query: (
+            "SEC-SOP-014: Flag affected host, inspect outbound firewall rules, "
+            "and NEVER isolate production DB servers autonomously — submit a Human-in-the-Loop approval ticket."
+        ),
+        "request_server_isolation": lambda server_id, reason: soc_service.request_server_isolation(
+            server_id=server_id, reason=reason
+        )
+        if hasattr(soc_service, "request_server_isolation")
+        else {"status": "PENDING_APPROVAL", "server_id": server_id, "reason": reason},
+    }
+
+    def audit_callback(event_type: str, agent: str, message: str):
+        if hasattr(soc_service, "add_audit_log"):
+            soc_service.add_audit_log(event_type, agent, message)
+        else:
+            print(f"[AUDIT] {event_type} | {agent} | {message}")
+
+    return run_dynamic_investigation(
+        user_prompt=payload.prompt,
+        mcp_tools=mcp_tools,
+        audit_callback=audit_callback,
+    )
 
 # Montage du serveur MCP pour connexion avec Microsoft Platform Studio
 app.mount("/mcp", mcp_server.streamable_http_app())
