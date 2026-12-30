@@ -1,2 +1,2 @@
-# enterprise-agentic-soc-copilot
-Enterprise Agentic AI Copilot for SOC incident investigation, multi-agent orchestration (Copilot Studio + MCP), Human-in-the-loop governance &amp; React dashboard.
+# enterprise-agentic-soc-Platform
+Enterprise Agentic AI Platform for SOC incident investigation, multi-agent orchestration (Platform Studio + MCP), Human-in-the-loop governance &amp; React dashboard.

@@ -1,0 +1,65 @@
+[
+  {
+    "audit_id": "AUD-8FB33089",
+    "timestamp": "2026-12-30T11:30:47.897279+00:00",
+    "actor": "Response Agent (openai/gpt-oss-120b)",
+    "action": "REQUEST_ISOLATION",
+    "target": "SRV-PROD-01",
+    "status": "PENDING_APPROVAL",
+    "details": "Human approval required. Reason: Confirmed data exfiltration from the production database; policy mandates Human\u2011in\u2011the\u2011Loop approval before any isolation action on high\u2011criticality assets."
+  },
+  {
+    "audit_id": "AUD-8EF55B32",
+    "timestamp": "2026-12-30T11:30:47.892394+00:00",
+    "actor": "SOC Agent (MCP)",
+    "action": "ANALYZE_LOGS",
+    "target": "SRV-PROD-01",
+    "status": "SUCCESS",
+    "details": "SOC logs show two CRITICAL outbound connections from SRV-PROD-01 to IP 185.220.101.45 on port 4444, including a 128.5\u202fMB payload spike, indicating confirmed data exfiltration/reverse\u2011shell activity."
+  },
+  {
+    "audit_id": "AUD-3AA0E3F8",
+    "timestamp": "2026-12-30T11:30:45.630404+00:00",
+    "actor": "Orchestrator Agent",
+    "action": "START_INVESTIGATION",
+    "target": "ENTERPRISE_LAB",
+    "status": "IN_PROGRESS",
+    "details": "Model: openai/gpt-oss-120b | Prompt: Is SRV-WEB-02 compromised, or only the database server?"
+  },
+  {
+    "audit_id": "AUD-E36845CE",
+    "timestamp": "2026-12-30T11:16:38.436724+00:00",
+    "actor": "Security Officer (Admin)",
+    "action": "EXECUTE_ISOLATION",
+    "target": "SRV-PROD-01",
+    "status": "SUCCESS",
+    "details": "Approved request REQ-43B6C0. Server isolated from network in lab environment."
+  },
+  {
+    "audit_id": "AUD-36350913",
+    "timestamp": "2026-12-30T11:16:04.188994+00:00",
+    "actor": "Response Agent (Multi-Agent Orchestrator)",
+    "action": "REQUEST_ISOLATION",
+    "target": "SRV-PROD-01",
+    "status": "PENDING_APPROVAL",
+    "details": "Human approval required. Reason: Critical outbound data exfiltration pattern detected from SRV-PROD-01 to 185.220.101.45:4444 via risky rule FW-001."
+  },
+  {
+    "audit_id": "AUD-2A533B7D",
+    "timestamp": "2026-12-30T11:16:04.184725+00:00",
+    "actor": "SOC Agent (MCP)",
+    "action": "ANALYZE_LOGS",
+    "target": "SRV-PROD-01",
+    "status": "SUCCESS",
+    "details": "Identified 2 CRITICAL events targeting 185.220.101.45:4444."
+  },
+  {
+    "audit_id": "AUD-C3941E63",
+    "timestamp": "2026-12-30T11:16:04.181058+00:00",
+    "actor": "Orchestrator Agent",
+    "action": "START_INVESTIGATION",
+    "target": "ENTERPRISE_LAB",
+    "status": "IN_PROGRESS",
+    "details": "Prompt: Our company's server is experiencing suspicious network activity. Investigate the incident, identify the potential cause and recommend remediation actions."
+  }
+]

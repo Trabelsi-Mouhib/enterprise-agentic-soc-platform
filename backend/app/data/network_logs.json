@@ -6,9 +6,9 @@
       "hostname": "SRV-PROD-01.corp.local",
       "ip": "10.10.2.15",
       "role": "Database Server (Customer Data)",
-      "status": "ONLINE",
+      "status": "ISOLATED",
       "criticality": "HIGH",
-      "isolated": false
+      "isolated": true
     },
     "SRV-WEB-02": {
       "hostname": "SRV-WEB-02.corp.local",
@@ -65,7 +65,7 @@
       "destination_ip": "ANY",
       "destination_port": "4444",
       "action": "ALLOW",
-      "note": "Temporary legacy rule left open by mistake — HIGH RISK"
+      "note": "Temporary legacy rule left open by mistake \u2014 HIGH RISK"
     },
     {
       "rule_id": "FW-002",
