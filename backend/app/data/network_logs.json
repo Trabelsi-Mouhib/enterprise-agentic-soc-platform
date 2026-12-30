@@ -1,0 +1,80 @@
+{
+  "environment": "Enterprise-Lab-SOC",
+  "last_updated": "2026-12-29T23:15:00Z",
+  "servers": {
+    "SRV-PROD-01": {
+      "hostname": "SRV-PROD-01.corp.local",
+      "ip": "10.10.2.15",
+      "role": "Database Server (Customer Data)",
+      "status": "ONLINE",
+      "criticality": "HIGH",
+      "isolated": false
+    },
+    "SRV-WEB-02": {
+      "hostname": "SRV-WEB-02.corp.local",
+      "ip": "10.10.1.22",
+      "role": "Public Web Portal",
+      "status": "ONLINE",
+      "criticality": "MEDIUM",
+      "isolated": false
+    }
+  },
+  "logs": [
+    {
+      "timestamp": "2026-12-29T23:02:11Z",
+      "server_id": "SRV-PROD-01",
+      "source_ip": "10.10.2.15",
+      "destination_ip": "185.220.101.45",
+      "destination_port": 4444,
+      "protocol": "TCP",
+      "bytes_sent": 45200000,
+      "event_type": "OUTBOUND_CONNECTION",
+      "severity": "CRITICAL",
+      "details": "Repeated outbound encrypted connection to known suspicious external IP on non-standard port 4444 (possible data exfiltration / reverse shell)."
+    },
+    {
+      "timestamp": "2026-12-29T23:04:33Z",
+      "server_id": "SRV-PROD-01",
+      "source_ip": "10.10.2.15",
+      "destination_ip": "185.220.101.45",
+      "destination_port": 4444,
+      "protocol": "TCP",
+      "bytes_sent": 128500000,
+      "event_type": "OUTBOUND_CONNECTION",
+      "severity": "CRITICAL",
+      "details": "Large outbound payload spike (128.5 MB in 45 seconds) to external IP 185.220.101.45."
+    },
+    {
+      "timestamp": "2026-12-29T23:06:00Z",
+      "server_id": "SRV-WEB-02",
+      "source_ip": "10.10.1.22",
+      "destination_ip": "10.10.2.15",
+      "destination_port": 5432,
+      "protocol": "TCP",
+      "bytes_sent": 14200,
+      "event_type": "NORMAL_DB_QUERY",
+      "severity": "INFO",
+      "details": "Standard PostgreSQL read query from web frontend."
+    }
+  ],
+  "firewall_rules": [
+    {
+      "rule_id": "FW-001",
+      "server_id": "SRV-PROD-01",
+      "direction": "OUTBOUND",
+      "destination_ip": "ANY",
+      "destination_port": "4444",
+      "action": "ALLOW",
+      "note": "Temporary legacy rule left open by mistake — HIGH RISK"
+    },
+    {
+      "rule_id": "FW-002",
+      "server_id": "SRV-PROD-01",
+      "direction": "INBOUND",
+      "destination_ip": "10.10.1.22",
+      "destination_port": "5432",
+      "action": "ALLOW",
+      "note": "Authorized DB access from SRV-WEB-02"
+    }
+  ]
+}
